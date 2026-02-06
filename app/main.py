@@ -1,21 +1,20 @@
-from dotenv import load_dotenv
-load_dotenv()
-
-
 from orchestrator import ConversationOrchestrator
 
 
 def main():
-    orq = ConversationOrchestrator()
+    orchestrator = ConversationOrchestrator()
 
-    print("Agente:", orq.start())
+    # Primeira pergunta
+    print(orchestrator.start())
 
     while True:
-        user = input("Lead: ")
-        reply = orq.handle_message(user)
-        print("Agente:", reply)
+        user_input = input("> ")
 
-        if orq.state.stage != "qualificando":
+        response = orchestrator.handle_message(user_input)
+        print(response)
+
+        # 🔚 Encerra após decisão final
+        if orchestrator.index >= len(orchestrator.questions):
             break
 
 

@@ -1,113 +1,147 @@
 import json
+import random
 
-from agents.sdr_agent import SDR_QUALIFICATION_AGENT
-from schemas.lead_qualification import QualificationSignal
-from utils.normalizer import normalize_field
-from utils.value_parser import normalize_value
-from utils.aggregator import apply_signal
-from utils.next_question import decidir_proxima_pergunta
-from flows.qualification import avaliar_respostas
-from schemas.lead_stage import LeadStage
-from utils.completeness import estado_completo
-from utils.expected_field import campo_esperado
-from utils.semantic_validator import valor_valido
+from agents.sdr_agent import SDR_AGENT
+from domain.maturidade import avaliar_maturidade
+
+
+PREFIXOS_AMIGAVEIS = [
+    "Perfeito 😊 ",
+    "Certo 🙂 ",
+    "Entendi 👍 ",
+    "Ótimo 🙂 ",
+    "Muito bem 👍 ",
+]
 
 
 class ConversationOrchestrator:
     def __init__(self):
-        self.state = None
-        self.last_question = None  # pergunta atual
+        with open("questions_maturidade.json", encoding="utf-8") as f:
+            self.questions = json.load(f)["maturidade_lead"]
 
-    def start(self):
-        from schemas.lead_state import LeadState
-        self.state = LeadState()
-        self.last_question = decidir_proxima_pergunta(self.state)
-        return self.last_question
+        self.index = 0
+        self.respostas = {}
+        self.ultimo_prefixo = None
 
-    def _fallback(self):
-        campo = campo_esperado(self.state)
+    def start(self) -> str:
+        return self.questions[self.index]["texto"]
 
-        if campo == "empresa_operante":
-            ajuda = "poderia responder apenas sim ou não?"
-        elif campo == "uso_para_clientes":
-            ajuda = "poderia responder clientes finais ou uso próprio?"
-        elif campo == "quantidade_clientes":
-            ajuda = "poderia informar um número aproximado, por exemplo: 10, 4 ou 50?"
-        elif campo == "busca_servico":
-            ajuda = "você busca uma plataforma ou alguém para prestar o serviço?"
-        else:
-            ajuda = "poderia responder de forma mais clara?"
+    def _prefixo_aleatorio(self) -> str:
+        opcoes = [p for p in PREFIXOS_AMIGAVEIS if p != self.ultimo_prefixo]
+        prefixo = random.choice(opcoes)
+        self.ultimo_prefixo = prefixo
+        return prefixo
 
-        return (
-            "Não entendi sua resposta 😅\n"
-            f"Você poderia ser mais claro — {ajuda}\n\n"
-            f"{self.last_question}"
-        )
+    def handle_message(self, user_message: str) -> str:
+        pergunta_atual = self.questions[self.index]
+        campo_atual = pergunta_atual["campo"]
+        tipo_campo = pergunta_atual["tipo"]
 
-    def handle_message(self, user_message: str):
-        prompt = f"""
-Pergunta feita ao lead:
-{self.last_question}
+        contexto = f"""
+Pergunta atual:
+{pergunta_atual["texto"]}
 
-Resposta do lead:
+Campo esperado:
+{campo_atual}
+
+Tipo do campo:
+{tipo_campo}
+
+Exemplos de resposta:
+{pergunta_atual["exemplos_resposta"]}
+
+Resposta do usuário:
 {user_message}
-
-Extraia apenas o VALOR correspondente.
 """
 
-        response = SDR_QUALIFICATION_AGENT.run(prompt)
+        resposta = SDR_AGENT.run(contexto)
 
-        # 🔒 1. JSON válido
         try:
-            raw = json.loads(response.content)
+            output = json.loads(resposta.content)
         except Exception:
-            return self._fallback()
+            return self._pedir_esclarecimento(pergunta_atual)
 
-        # 🔒 2. Campo esperado PELO ESTADO
-        expected = campo_esperado(self.state)
+        # 🟡 Pedido explícito de esclarecimento pela LLM
+        if output.get("mensagem_usuario"):
+            return output["mensagem_usuario"]
 
-        raw_field = normalize_field(raw.get("campo"))
+        valor = output.get("valor")
 
-        # ❗ guardrail MAIS IMPORTANTE
-        if raw_field != expected:
-            return self._fallback()
+        if valor is None:
+            return self._pedir_esclarecimento(pergunta_atual)
 
-        # 🔒 3. Normaliza valor
-        value = normalize_value(expected, raw.get("valor"))
+        # ==================================================
+        # 🔒 NORMALIZAÇÃO CANÔNICA
+        # ==================================================
 
-        if value is None:
-            return self._fallback()
+        # ENUM
+        if tipo_campo == "enum":
+            if not isinstance(valor, str):
+                return self._pedir_esclarecimento(pergunta_atual)
 
-        # 🔒 4. Validação semântica
-        if not valor_valido(expected, value):
-            return self._fallback()
+            valor_normalizado = valor.strip().lower()
+            mapeamento = pergunta_atual.get("mapeamento", {})
 
-        # 🔒 5. Aplica sinal
-        signal = QualificationSignal(
-            campo=expected,
-            valor=value,
-            observacao=raw.get("observacao"),
+            for chave, valor_mapeado in mapeamento.items():
+                if chave.lower() in valor_normalizado:
+                    valor_normalizado = valor_mapeado
+                    break
+
+            if valor_normalizado not in pergunta_atual.get("valores_validos", []):
+                return self._pedir_esclarecimento(pergunta_atual)
+
+            valor = valor_normalizado
+
+        # BOOLEAN
+        elif tipo_campo == "boolean":
+            if valor not in (True, False):
+                return self._pedir_esclarecimento(pergunta_atual)
+
+        # INTEGER
+        elif tipo_campo == "integer":
+            try:
+                valor = int(valor)
+            except (TypeError, ValueError):
+                return self._pedir_esclarecimento(pergunta_atual)
+
+        # ==================================================
+        # ✅ Salva resposta
+        # ==================================================
+        self.respostas[campo_atual] = valor
+
+        # ==================================================
+        # 🚨 ENCERRAMENTO IMEDIATO SE NÃO ADERENTE
+        # ==================================================
+        if campo_atual == "empresa_operante_confirma" and valor is False:
+            return (
+                "Entendi 🙂 No momento atendemos empresas que atuam com "
+                "segurança eletrônica ou como provedores de internet (ISP). "
+                "Se isso mudar no futuro, ficamos à disposição!"
+            )
+
+        # ==================================================
+        # ➡️ Avança no fluxo
+        # ==================================================
+        self.index += 1
+
+        if self.index >= len(self.questions):
+            resultado = avaliar_maturidade(self.respostas)
+
+            if resultado["status"] != "maduro":
+                return resultado["mensagem"]
+
+            return (
+                "Perfeito! 😊 Obrigado por responder, pelo que você compartilhou o seu perfil está aderente.\n"
+                "Podemos marcar uma reunião, te enviarei os horários disponíveis "
+                "para que possa escolher o melhor horário para você!"
+            )
+
+        prefixo = self._prefixo_aleatorio()
+        return f"{prefixo}{self.questions[self.index]['texto']}"
+
+    def _pedir_esclarecimento(self, pergunta: dict) -> str:
+        exemplos = ", ".join(pergunta["exemplos_resposta"])
+        return (
+            "Não consegui compreender completamente sua resposta 😅\n"
+            f"Você pode responder, por exemplo: {exemplos}"
         )
-
-        self.state = apply_signal(self.state, signal)
-
-        # 🔒 6. Decide somente se completo
-        if estado_completo(self.state):
-            decision = avaliar_respostas(self.state.model_dump())
-
-            if decision["status"] == "qualificado":
-                self.state.stage = LeadStage.QUALIFICADO
-                return "Perfeito, seu perfil é compatível. Vamos seguir com os próximos passos 🙂"
-
-            if decision["status"] == "desqualificado":
-                self.state.stage = LeadStage.DESQUALIFICADO
-                return "Entendi. Nesse momento a solução pode não ser a ideal pra você."
-
-        # 🔁 próxima pergunta
-        next_q = decidir_proxima_pergunta(self.state)
-
-        if next_q is None:
-            return "Perfeito, já tenho as informações necessárias 😊"
-
-        self.last_question = next_q
-        return next_q
