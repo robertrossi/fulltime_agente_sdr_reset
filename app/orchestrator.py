@@ -61,7 +61,7 @@ Resposta do usuário:
         except Exception:
             return self._pedir_esclarecimento(pergunta_atual)
 
-        # 🟡 Pedido explícito de esclarecimento pela LLM
+        # Pedido explícito de esclarecimento pela LLM
         if output.get("mensagem_usuario"):
             return output["mensagem_usuario"]
 
@@ -70,9 +70,9 @@ Resposta do usuário:
         if valor is None:
             return self._pedir_esclarecimento(pergunta_atual)
 
-        # ==================================================
-        # 🔒 NORMALIZAÇÃO CANÔNICA
-        # ==================================================
+        
+        # NORMALIZAÇÃO CANÔNICA
+       
 
         # ENUM
         if tipo_campo == "enum":
@@ -104,14 +104,14 @@ Resposta do usuário:
             except (TypeError, ValueError):
                 return self._pedir_esclarecimento(pergunta_atual)
 
-        # ==================================================
-        # ✅ Salva resposta
-        # ==================================================
+        
+        # Salva resposta
+       
         self.respostas[campo_atual] = valor
 
-        # ==================================================
-        # 🚨 ENCERRAMENTO IMEDIATO SE NÃO ADERENTE
-        # ==================================================
+        
+        # ENCERRAMENTO IMEDIATO SE NÃO ADERENTE
+        
         if campo_atual == "empresa_operante_confirma" and valor is False:
             return (
                 "Entendi 🙂 No momento atendemos empresas que atuam com "
@@ -119,9 +119,9 @@ Resposta do usuário:
                 "Se isso mudar no futuro, ficamos à disposição!"
             )
 
-        # ==================================================
-        # ➡️ Avança no fluxo
-        # ==================================================
+        
+        # Avança no fluxo
+        
         self.index += 1
 
         if self.index >= len(self.questions):
