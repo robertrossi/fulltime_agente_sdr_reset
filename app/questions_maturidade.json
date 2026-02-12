@@ -1,0 +1,164 @@
+{
+  "maturidade_lead": [
+
+    {
+      "id": "empresa_operante_confirma",
+      "campo": "empresa_operante_confirma",
+      "tipo": "boolean",
+      "texto": "A empresa atua com segurança eletrônica ou como provedor de internet (ISP)?",
+      "obrigatoria": true,
+      "efeito_fluxo": "gate"
+    },
+
+    {
+      "id": "intencao_uso",
+      "campo": "uso_para_clientes",
+      "tipo": "boolean",
+      "texto": "Essa solução é para oferecer como serviço aos seus clientes ou apenas para uso interno?",
+      "obrigatoria": true,
+      "efeito_fluxo": "define_prioridade"
+    },
+
+    {
+      "id": "setor_principal",
+      "campo": "setor_principal",
+      "tipo": "enum",
+      "texto": "Hoje, qual é o foco principal da operação de vocês? Monitoramento, rastreamento ou ISP?",
+      "valores_validos": ["monitoramento", "rastreamento", "isp"],
+      "obrigatoria": true,
+      "efeito_fluxo": "define_trilha"
+    },
+
+    {
+      "id": "tipo_portaria",
+      "campo": "tipo_portaria",
+      "tipo": "enum",
+      "texto": "Vocês trabalham com portaria? Se sim, ela é remota, autônoma ou híbrida?",
+      "valores_validos": ["remota", "automona", "hibrida", "nao_trabalha"],
+      "aplicavel_para": ["monitoramento"]
+    },
+
+    {
+      "id": "eh_instalador",
+      "campo": "eh_instalador",
+      "tipo": "boolean",
+      "texto": "Vocês também atuam como instaladores ou apenas monitoram?",
+      "aplicavel_para": ["monitoramento"]
+    },
+
+    {
+      "id": "possui_servidor",
+      "campo": "possui_servidor",
+      "tipo": "boolean",
+      "texto": "Vocês possuem servidor próprio para a operação?",
+      "aplicavel_para": ["isp"]
+    },
+
+    {
+      "id": "possui_cameras",
+      "campo": "possui_cameras",
+      "tipo": "boolean",
+      "texto": "A empresa possui câmeras?",
+      "aplicavel_para": ["isp"]
+    },
+
+    {
+      "id": "quantidade_veiculos",
+      "campo": "quantidade_veiculos",
+      "tipo": "integer",
+      "texto": "Atualmente, quantos veículos vocês rastreiam?",
+      "aplicavel_para": ["rastreamento"]
+    },
+
+    {
+      "id": "atua_video_telemetria",
+      "campo": "atua_video_telemetria",
+      "tipo": "boolean",
+      "texto": "Vocês trabalham com vídeo telemetria embarcada?",
+      "aplicavel_para": ["rastreamento"]
+    },
+
+    {
+      "id": "atua_gestao_frota",
+      "campo": "atua_gestao_frota",
+      "tipo": "boolean",
+      "texto": "Vocês fazem gestão de frota além do rastreamento básico?",
+      "aplicavel_para": ["rastreamento"]
+    },
+
+    {
+      "id": "cenario_real",
+      "campo": "atua_monitoramento",
+      "tipo": "boolean",
+      "texto": "Hoje essa solução já está em operação com clientes reais ou ainda está em fase de estudo/implantação?",
+      "obrigatoria": true
+    },
+
+    {
+      "id": "base_clientes",
+      "campo": "quantidade_clientes",
+      "tipo": "integer",
+      "texto": "Aproximadamente quantos clientes vocês atendem ou pretendem atender com essa solução?",
+      "obrigatoria": true
+    },
+
+    {
+      "id": "dor_principal",
+      "campo": "dor_principal",
+      "tipo": "text",
+      "texto": "Gostaria de entender melhor: o que motivou vocês a buscar essa solução agora? Existe hoje algum desafio ou limitação na operação?",
+      "obrigatoria": true
+    },
+
+    {
+      "id": "plataforma_atual",
+      "campo": "plataforma_atual",
+      "tipo": "enum",
+      "texto": "Ótimo 🙂 Qual plataforma vocês utilizam hoje? Ou ainda estão avaliando opções?",
+      "valores_validos": {
+        "avaliando": ["avaliando", "estudando", "pesquisando"],
+
+        "softtruck": ["softtruck"],
+        "arllok_gps": ["arllok"],
+        "cobli": ["cobli"],
+        "condor": ["condor"],
+        "dguard": ["d-guard", "dguard"],
+        "getrak": ["getrak"],
+        "hapolo": ["hapolo"],
+        "iopgps": ["iopgps"],
+        "iris": ["iris"],
+        "moni": ["moni"],
+        "movit": ["movit"],
+        "multiportal": ["multiportal"],
+        "navit": ["navit"],
+        "rastro_system": ["rastro"],
+        "redgps": ["redgps"],
+        "rekta": ["rekta"],
+        "segware": ["segware"],
+        "selsyn": ["selsyn"],
+        "sigma": ["sigma"],
+        "sinergia": ["sinergia"],
+        "sitrack": ["sitrack"],
+        "smartgps": ["smartgps"],
+        "softguard": ["softguard"],
+        "somaseg": ["somaseg"],
+        "systemsat": ["systemsat"],
+        "traccar": ["traccar"],
+        "tracker": ["tracker"],
+        "voalle": ["voalle"],
+        "wialon": ["wialon"],
+        "yuv": ["yuv"]
+      }
+    },
+
+    {
+      "id": "objetivo_imediato",
+      "campo": "busca_servico",
+      "tipo": "enum",
+      "texto": "Ao buscar essa solução agora, o principal objetivo de vocês é estruturar uma plataforma ou apenas contratar um serviço?",
+      "valores_validos": ["plataforma", "servico"],
+      "obrigatoria": true
+    }
+
+  ]
+}

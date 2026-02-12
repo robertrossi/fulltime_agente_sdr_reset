@@ -1,0 +1,244 @@
+{
+  "9962d136": {
+    "empresa_operante_confirma": {
+      "value": true,
+      "raw": "sim"
+    },
+    "uso_para_clientes": {
+      "value": true,
+      "raw": "para clientes"
+    },
+    "setor_principal": {
+      "value": "monitoramento",
+      "raw": "monitoramento"
+    },
+    "tipo_portaria": {
+      "value": "remota",
+      "raw": "sim, portaria remota"
+    },
+    "eh_instalador": {
+      "value": true,
+      "raw": "como instaladores tbm"
+    },
+    "atua_monitoramento": {
+      "value": true,
+      "raw": "temos clientes reais"
+    },
+    "quantidade_clientes": {
+      "value": 12,
+      "raw": "uns 12"
+    },
+    "plataforma_atual": {
+      "value": "voalle",
+      "raw": "temos a voalle"
+    },
+    "busca_servico": {
+      "value": "plataforma",
+      "raw": "estruturar plataforma"
+    },
+    "resultado_final": {
+      "status": "maduro",
+      "mensagem": "Excelente 🚀 Seu perfil demonstra maturidade e estrutura para avançarmos.",
+      "resumo_hunter": "Lead de monitoramento com 12 clientes, atuação em portaria remota, instalador ativo com cenário real comprovado. Potencial interessante para soluções de gestão e videomonitoramento."
+    }
+  },
+  "2f674d25": {
+    "empresa_operante_confirma": {
+      "value": true,
+      "raw": "sim"
+    },
+    "uso_para_clientes": {
+      "value": true,
+      "raw": "clientes"
+    },
+    "setor_principal": {
+      "value": "monitoramento",
+      "raw": "monitoramento"
+    },
+    "tipo_portaria": {
+      "value": "hibrida",
+      "raw": "sim, hibrida"
+    },
+    "eh_instalador": {
+      "value": true,
+      "raw": "como instaladores tbm"
+    },
+    "atua_monitoramento": {
+      "value": true,
+      "raw": "já está em operacao"
+    },
+    "quantidade_clientes": {
+      "value": 23,
+      "raw": "23"
+    },
+    "dor_principal": {
+      "value": "estou perdendo clientes. concorrência está forte.",
+      "raw": "estou perdendo clientes. concorrência está forte."
+    },
+    "plataforma_atual": {
+      "value": "sigma",
+      "raw": "sigma"
+    },
+    "busca_servico": {
+      "value": "plataforma",
+      "raw": "estruturar plataforma"
+    },
+    "resultado_final": {
+      "status": "maduro",
+      "mensagem": "Excelente 🚀 Seu perfil demonstra maturidade e estrutura para avançarmos.",
+      "resumo_hunter": "Lead de monitoramento com 23 clientes, operação híbrida, já instalador. Dor principal: perda de clientes por concorrência. Busca evolução de plataforma. Urgência alta, potencial de conversão significativo."
+    }
+  },
+  "0bd1667d": {
+    "empresa_operante_confirma": {
+      "value": true,
+      "raw": "s"
+    },
+    "uso_para_clientes": {
+      "value": true,
+      "raw": "para uso interno"
+    },
+    "setor_principal": {
+      "value": "monitoramento",
+      "raw": "monitoramento"
+    }
+  },
+  "9a3acbf5": {
+    "empresa_operante_confirma": {
+      "value": true,
+      "raw": "sim"
+    },
+    "uso_para_clientes": {
+      "value": true,
+      "raw": "desculpa respondi errado, é pra serviço"
+    }
+  },
+  "390ec416": {
+    "empresa_operante_confirma": {
+      "value": true,
+      "raw": "sim"
+    },
+    "uso_para_clientes": {
+      "value": true,
+      "raw": "pra clientes"
+    },
+    "setor_principal": {
+      "value": "rastreamento",
+      "raw": "opa, na verdade é pra rastreamento"
+    }
+  },
+  "8f04fcac": {
+    "empresa_operante_confirma": {
+      "value": true,
+      "raw": "sim"
+    },
+    "uso_para_clientes": {
+      "value": true,
+      "raw": "eu errei na minha resposta, era pra cientes"
+    }
+  },
+  "cf68af99": {
+    "empresa_operante_confirma": {
+      "value": true,
+      "raw": "sim"
+    },
+    "uso_para_clientes": {
+      "value": true,
+      "raw": "na verdade a resposta anterior era pra clientes"
+    },
+    "setor_principal": {
+      "value": "isp",
+      "raw": "ISP"
+    },
+    "eh_instalador": {
+      "value": false,
+      "raw": "na verdade a resposta anterior era monitoramento"
+    },
+    "possui_servidor": {
+      "value": true,
+      "raw": "servidor proprio"
+    },
+    "possui_cameras": {
+      "value": true,
+      "raw": "sim"
+    },
+    "atua_monitoramento": {
+      "value": true,
+      "raw": "clientes reais"
+    },
+    "quantidade_clientes": {
+      "value": 40,
+      "raw": "uns 40"
+    },
+    "dor_principal": {
+      "value": "estou perdendo muitos clientes",
+      "raw": "estou perdendo muitos clientes"
+    },
+    "plataforma_atual": {
+      "value": "sigma",
+      "raw": "usamos sigma"
+    },
+    "busca_servico": {
+      "value": "plataforma",
+      "raw": "estruturar plataforma"
+    },
+    "resultado_final": {
+      "status": "maduro",
+      "mensagem": "Excelente 🚀 Seu perfil demonstra maturidade e estrutura para avançarmos.",
+      "resumo_hunter": "Lead com informações básicas. Necessário aprofundar dor, maturidade e intenção em reunião."
+    }
+  },
+  "a2c10b26": {
+    "empresa_operante_confirma": {
+      "value": true,
+      "raw": "sim"
+    },
+    "uso_para_clientes": {
+      "value": true,
+      "raw": "respondi errado, na verdade era pra cliente"
+    },
+    "setor_principal": {
+      "value": "monitoramento",
+      "raw": "monitoramento"
+    },
+    "tipo_portaria": {
+      "value": "hibrida",
+      "raw": "portaria hibrida"
+    },
+    "eh_instalador": {
+      "value": true,
+      "raw": "também temos instaladores"
+    },
+    "atua_monitoramento": {
+      "value": true,
+      "raw": "pra clientes reais"
+    },
+    "quantidade_clientes": {
+      "value": 30,
+      "raw": "30"
+    },
+    "dor_principal": {
+      "value": "estamos perdendo clientes, concorrência acirrada",
+      "raw": "estamos perdendo clientes, concorrência acirrada"
+    },
+    "plataforma_atual": {
+      "value": "sigma",
+      "raw": "sigma"
+    },
+    "busca_servico": {
+      "value": "plataforma",
+      "raw": "queremos estruturar plataforma"
+    },
+    "resultado_final": {
+      "status": "maduro",
+      "mensagem": "Excelente 🚀 Seu perfil demonstra maturidade e estrutura para avançarmos.",
+      "resumo_hunter": "Lead de monitoramento com 30 clientes, operação híbrida e instalação própria. Perdendo clientes por pressão competitiva. Busca plataforma para estabilizar operação. Urgente necessidade de solução tecnológica para reduzir evasão."
+    }
+  },
+  "a59e70e3": {
+    "empresa_operante_confirma": {
+      "value": true,
+      "raw": "sim"
+    }
+  }
+}
