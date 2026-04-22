@@ -1,3 +1,3 @@
-# fulltime_agente_sdr_reset
+# agente_sdr_reset
 
-Repositório para centralização do projeto **Fulltime Agente SDR Reset**.
+“Agente SDR com IA para qualificação de leads”**.
